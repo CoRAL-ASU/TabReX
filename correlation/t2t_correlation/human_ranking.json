@@ -1,0 +1,1177 @@
+[
+  {
+    "i": 6,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 28,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ]
+      }
+    }
+  },
+  {
+    "i": 57,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ]
+      }
+    }
+  },
+  {
+    "i": 62,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ]
+      }
+    }
+  },
+  {
+    "i": 70,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 172,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 176,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 185,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 258,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 289,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 307,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 308,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 323,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ]
+      }
+    }
+  },
+  {
+    "i": 355,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 359,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 450,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "google/gemma-3-27b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 458,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 485,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ]
+      }
+    }
+  },
+  {
+    "i": 531,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 551,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 616,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 631,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "cot",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 667,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-4b-it"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "cot",
+          "makemake",
+          "vanilla"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 674,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off"
+        ],
+        "cot": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "cot",
+          "vanilla",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  },
+  {
+    "i": 699,
+    "rankings": {
+      "model_within_prompt": {
+        "vanilla": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "cot": [
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_on",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "google/gemma-3-27b-it"
+        ],
+        "makemake": [
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "OpenGVLab/InternVL3_5-8B-think_off",
+          "OpenGVLab/InternVL3_5-8B-think_on"
+        ]
+      },
+      "prompt_within_model": {
+        "google/gemma-3-4b-it": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ],
+        "google/gemma-3-27b-it": [
+          "makemake",
+          "vanilla",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_off": [
+          "vanilla",
+          "makemake",
+          "cot"
+        ],
+        "OpenGVLab/InternVL3_5-8B-think_on": [
+          "vanilla",
+          "cot",
+          "makemake"
+        ]
+      }
+    }
+  }
+]

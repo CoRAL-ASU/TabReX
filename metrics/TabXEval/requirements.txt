@@ -1,0 +1,9 @@
+openai
+pandas
+numpy
+python-dotenv
+jupyter
+scikit-learn
+matplotlib
+seaborn
+tqdm
