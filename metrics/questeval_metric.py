@@ -21,24 +21,23 @@ except Exception:  # pragma: no cover
     def tqdm(it=None, *args, **kwargs):  # type: ignore
         return it
 
-# --- 설정 변수 ---
+# --- Configuration ---
 INPUT = "data/TabReX_Bench.json"
 OUTPUT = "QuestEval_t2t.json"
 DETAILED_OUTPUT = "detailed_QuestEval_t2t.txt"
 MODEL = "gpt-5-nano"
 PERTURBATION_COUNT = 12
 
-# --- 실행 범위 및 병렬 처리 설정 ---
-# 원하는 만큼의 작업자(worker) 수를 설정하세요.
-# 너무 높게 설정하면 OpenAI API의 Rate Limit에 걸릴 수 있습니다. (시작 추천: 10)
+# --- Execution range and concurrency ---
+# Tune the number of workers as needed (large values may hit API rate limits)
 MAX_WORKERS = 25
-# 처리할 데이터의 시작과 끝 인덱스를 설정하세요. (전체: 0, 460)
+# Select the start/end indices within the dataset (e.g., 0..460)
 START_INDEX = 0
-END_INDEX = 25 # 데이터셋 크기에 맞게 조절
+END_INDEX = 25  # Adjust based on dataset size
 
 # -----------------
 
-# .env 파일에서 환경 변수 로드
+# Load .env for environment variables
 load_dotenv(find_dotenv())
 api_key = os.getenv("OPENAI_API_KEY")
 if not api_key:
@@ -46,8 +45,8 @@ if not api_key:
 
 client = OpenAI(api_key=api_key)
 
-# --- 로깅 설정 ---
-# 여러 스레드에서 안전하게 로그를 기록하기 위해 logging 모듈 사용
+# --- Logging setup ---
+# Configure thread-safe logging to both file and console
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(threadName)s - %(message)s',
@@ -115,29 +114,25 @@ def _preview(value, limit: int = 80) -> str:
     return (s[:limit] + "...") if len(s) > limit else s
 
 def alert(message):
-    """텔레그램 알림 전송 (환경변수 기반). 토큰/채널이 없으면 무시."""
+    """Send Telegram alert (env-based). No-op if token/channel is missing."""
     token = os.getenv('TELEGRAM_BOT_TOKEN')
     chat_id = os.getenv('TELEGRAM_CHAT_ID')
     if not token or not chat_id:
-        # 안전을 위해 환경변수가 없으면 아무 작업도 하지 않음
         return
     url = f'https://api.telegram.org/bot{token}/sendMessage'
     payload = {'chat_id': chat_id, 'text': message}
     try:
         requests.post(url, data=payload, timeout=10)
     except Exception as e:
-        logging.error(f"텔레그램 전송 실패: {e}")
+        logging.error(f"Telegram send failed: {e}")
 
-# ... (generate_qa_from_table, generate_qa_from_summary, clean_json_string 등 기존 함수는 그대로 유지) ...
-# ... (기존 평가 함수들은 여기에 위치합니다. 변경할 필요 없습니다.) ...
-# 기존 코드의 generate_qa_from_table, generate_qa_from_summary, clean_json_string, 
-# get_ngrams, ngram_score, bert_score, rouge_1_score, rouge_2_score, rouge_l_score,
-# calculate_all_scores, precision, precision_individual, recall, recall_individual 함수들을
-# 이 자리에 그대로 복사하여 붙여넣으세요.
-# write_log(message) 대신 logging.info(message)를 사용하도록 수정해야 합니다.
+# ... (Helper functions such as generate_qa_from_table, generate_qa_from_summary, clean_json_string,
+# get_ngrams, ngram_score, bert_score, rouge_1_score, rouge_2_score, rouge_l_score, calculate_all_scores,
+# precision/precision_individual, recall/recall_individual are defined below.)
+# Use logging.info(message) instead of custom write_log(message).
 
 def write_log(message):
-    """(사용 중단) logging 모듈로 대체됨"""
+    """Deprecated: replaced by the standard logging module."""
     logging.info(message)
 
 
@@ -828,11 +823,11 @@ Question:
 
 def process_entry(i, entry_data):
     """
-    하나의 데이터 항목(original + perturbations)에 대한 전체 평가를 수행합니다.
-    이 함수는 각 스레드에서 독립적으로 실행됩니다.
+    Run the full evaluation for a single dataset item (original + perturbations).
+    This function is designed to run independently in a worker thread.
     """
     try:
-        # 스레드별로 현재 처리 중인 항목 로그 남기기
+        # Per-thread progress logging for the current item
         logging.info(f"🚀 STARTING EVALUATION FOR ENTRY #{i}")
 
         if not all(f"perturbation{j+1}" in entry_data for j in range(PERTURBATION_COUNT)):
@@ -862,7 +857,7 @@ def process_entry(i, entry_data):
 
         gt_summary = entry_data["summary"]
         
-        # QA 쌍 생성 (dict로 받거나 문자열이면 파싱)
+        # Generate QA pairs (dict), or parse if a raw string is returned
         def _ensure_qa_dict(obj):
             if isinstance(obj, dict):
                 return obj
@@ -876,16 +871,16 @@ def process_entry(i, entry_data):
         gt_table_qa_pairs = _ensure_qa_dict(generate_qa_from_table(gt_table))
         gt_summary_qa_pairs = _ensure_qa_dict(generate_qa_from_summary(gt_summary))
 
-        # Precision 및 Recall 계산
+        # Compute Precision and Recall
         gt_summary_qa_pairs_with_score = precision(gt_table, gt_summary_qa_pairs)
         gt_table_qa_pairs_with_score = recall(gt_summary, gt_table_qa_pairs)
         
-        # 원본 데이터 점수 계산 (단일 F1)
+        # Compute single F1 for the original data
         precision_f1 = gt_summary_qa_pairs_with_score["average_scores"].get("f1", 0.0)
         recall_f1 = gt_table_qa_pairs_with_score["average_scores"].get("f1", 0.0)
         combined_f1 = 2 * (precision_f1 * recall_f1) / (precision_f1 + recall_f1) if (precision_f1 + recall_f1) > 0 else 0.0
 
-        # 결과 저장을 위한 딕셔너리
+        # Container for results
         entry_results = {
             "original": {
                 "precision": precision_f1,
@@ -895,7 +890,7 @@ def process_entry(i, entry_data):
             "perturbations": {}
         }
         
-        # Perturbation 데이터 처리
+        # Process perturbations
         for j in range(PERTURBATION_COUNT):
             pt_raw = entry_data[f"perturbation{j+1}"]
             # Accept both direct table (string) and nested {'table': ...}
@@ -924,7 +919,7 @@ def process_entry(i, entry_data):
         return i, None
 
 def main():
-    """메인 실행 함수"""
+    """Main entry point"""
     start_time = time.time()
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -941,11 +936,11 @@ def main():
     logging.info(f"🔢 Processing Range: Index {START_INDEX} to {END_INDEX-1}")
     logging.info("="*74)
 
-    # 데이터 로드
+    # Load dataset
     data = load_json_file(INPUT)
     logging.info(f"📋 Loaded {len(data)} data entries for evaluation.")
 
-    # 체크포인트 로드 (있다면 재개)
+    # Load checkpoint (resume if present)
     results = _load_checkpoint(OUTPUT)
     if not isinstance(results, dict) or not isinstance(results.get("evaluations"), dict):
         results = {
@@ -960,12 +955,12 @@ def main():
         done_indices = set()
         logging.info("🆕 No checkpoint found. Starting fresh.")
     else:
-        # 메타데이터 최신화
+        # Update metadata
         results["metadata"] = results.get("metadata", {})
         results["metadata"]["model"] = MODEL
         results["metadata"]["input_file"] = INPUT
         results["metadata"]["processing_range"] = f"{START_INDEX}-{END_INDEX-1}"
-        # 완료된 엔트리 파악
+        # Identify completed entries
         done_indices = set()
         for k in list(results.get("evaluations", {}).keys()):
             try:
@@ -974,25 +969,25 @@ def main():
                 pass
         logging.info(f"♻️ Resuming from checkpoint: {len(done_indices)} entries already completed.")
 
-    # 전체 범위 및 남은 작업 목록 생성
+    # Build overall range and backlog
     all_indices = list(range(START_INDEX, min(END_INDEX, len(data))))
     tasks = [(i, data[i]) for i in all_indices if i not in done_indices]
 
-    # 진행률 지표
+    # Progress metrics
     initial_completed = len(done_indices)
     total_overall = len(all_indices)
     total_tasks = len(tasks)
-    completed_count = 0  # 이번 실행에서 완료된 수
+    completed_count = 0  # completed in this run
 
     if total_tasks == 0:
         logging.info("✅ Nothing to do. All entries in range already completed.")
 
-    # ThreadPoolExecutor를 사용하여 병렬 처리
+    # Parallel processing via ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=MAX_WORKERS, thread_name_prefix='Worker') as executor:
-        # 작업을 executor에 제출
+        # Submit tasks to executor
         future_to_entry = {executor.submit(process_entry, i, entry): i for i, entry in tasks}
 
-        # 완료되는 작업부터 결과 처리
+        # Consume results as tasks complete
         pbar = tqdm(total=total_tasks, desc="Eval", leave=True)
         for future in as_completed(future_to_entry):
             entry_index = future_to_entry[future]
@@ -1000,7 +995,7 @@ def main():
                 index, entry_result = future.result()
                 if entry_result:
                     results["evaluations"][f"entry_{index}"] = entry_result
-                    # 메타데이터 업데이트 및 체크포인트 저장 (항목 단위)
+                    # Update metadata and persist checkpoint (per item)
                     results["metadata"]["total_entries_processed"] = len(results["evaluations"])
                     results["metadata"]["last_update"] = datetime.now().isoformat(timespec="seconds")
                     _atomic_write_json(OUTPUT, results)
@@ -1025,7 +1020,7 @@ def main():
         except Exception:
             pass
 
-    # 최종 결과 저장
+    # Final save
     results["metadata"]["total_entries_processed"] = len(results["evaluations"])
     results["metadata"]["last_update"] = datetime.now().isoformat(timespec="seconds")
     logging.info("\n💾 [SAVING RESULTS]")

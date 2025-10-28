@@ -185,13 +185,16 @@ def _with_retry(fn, *, max_retries: int = 5, base_delay: float = 1.0, max_delay:
 
 def normalize_table_units(table_str: str) -> str:
     """
-    테이블 헤더/캡션에 적힌 전역 단위(예: "(values in millions)")나
-    열별 단위(billion/million/thousand)를 감지해 숫자 셀에 명시적으로 붙여줍니다.
+    Detect global unit hints in the table header/caption (e.g., "values in millions")
+    and column-level unit hints (billion/million/thousand), then append units
+    explicitly to numeric cells where appropriate.
 
-    - 헤더 어느 칸이라도 "in million(s)", "in billion(s)", "in thousand(s)"가 있으면 전역 단위로 간주
-    - 열 헤더에 단위가 직접 들어있으면 그 열만 우선 적용
-    - 숫자 열만 대상으로 하고, 이미 단위가 붙어있으면 중복 추가하지 않음
-    - 퍼센트(%) 값은 제외
+    Rules:
+    - If any header cell contains "in million(s)", "in billion(s)", or "in thousand(s)",
+      treat it as a global unit.
+    - If a column header has an explicit unit, that column-level unit takes precedence.
+    - Only apply to numeric-like columns; skip cells that already have units.
+    - Exclude percentages (%).
     """
     import re
 
@@ -207,7 +210,8 @@ def normalize_table_units(table_str: str) -> str:
 
     def has_explicit_unit(value: str) -> bool:
         v = value.lower()
-        return any(tok in v for tok in ["billion", "million", "thousand"])  # 이미 단위 표기가 있으면 True
+        # Return True if a unit token is already present
+        return any(tok in v for tok in ["billion", "million", "thousand"])  
 
     def is_numeric_like(value: str) -> bool:
         if not value:
@@ -236,7 +240,7 @@ def normalize_table_units(table_str: str) -> str:
     raw_header_cells = [cell.strip() for cell in header_line.strip('|').split('|')]
     header_cells = [c.lower() for c in raw_header_cells]
 
-    # 전역 단위 감지
+    # Detect global unit
     global_unit = ""
     joined_header_text = " | ".join(header_cells)
     m = re.search(r"\b(?:values?\s+)?in\s+(billions?|millions?|thousands?)\b", joined_header_text)
@@ -252,12 +256,12 @@ def normalize_table_units(table_str: str) -> str:
             if global_unit:
                 break
 
-    # 열별 단위 감지
+    # Detect per-column units
     col_units: list[str] = []
     for h in header_cells:
         col_units.append(detect_unit_token(h))
 
-    # 데이터 행 파싱
+    # Parse data rows
     parsed_rows = []
     max_cols = len(raw_header_cells)
     for row_str in data_rows:
@@ -268,7 +272,7 @@ def normalize_table_units(table_str: str) -> str:
             cells += [''] * (max_cols - len(cells))
         parsed_rows.append(cells)
 
-    # 숫자열 판정(과반수)
+    # Mark numeric-like columns (majority heuristic)
     numeric_col_flags = [False] * max_cols
     for j in range(max_cols):
         non_empty = 0
@@ -281,7 +285,7 @@ def normalize_table_units(table_str: str) -> str:
         if non_empty > 0 and numeric_like >= max(1, non_empty // 2 + (non_empty % 2)):
             numeric_col_flags[j] = True
 
-    # 단위 부착
+    # Attach units to eligible cells
     corrected_rows = []
     for r in parsed_rows:
         new_cells = []
@@ -365,7 +369,7 @@ def gen_table_graph(table_data: str, converter_type: str = 'rule_md') -> dict:
         if len(content_lines) < 1:
             return table_str
 
-        # # 1. 헤더 존재 여부 감지
+        # # 1. Detect whether a header row likely exists
         # header_exists = False
         # if len(content_lines) >= 2:
         #     row1_cells = [cell.strip() for cell in content_lines[0].strip('|').split('|')]
@@ -373,16 +377,16 @@ def gen_table_graph(table_data: str, converter_type: str = 'rule_md') -> dict:
         #     if is_likely_header(row1_cells, row2_cells):
         #         header_exists = True
 
-        # # 2. 헤더가 없으면 가상 헤더 추가
+        # # 2. If header missing, inject a virtual header
         # if not header_exists:
         #     print("INFO: Header not detected. Injecting a virtual header.")
-        #     # 첫 데이터 행을 기준으로 가상 헤더의 열 개수 결정
+        #     # Determine the number of columns from the first data row
         #     num_cols_for_virtual_header = len(content_lines[0].strip('|').split('|'))
         #     virtual_header = '| ' + ' | '.join([f'col_{i+1}' for i in range(num_cols_for_virtual_header)]) + ' |'
-        #     # 내용 맨 앞에 가상 헤더 삽입
+        #     # Prepend the virtual header
         #     content_lines.insert(0, virtual_header)
 
-        # 3. 모든 행(가상 헤더 포함) 중에서 최대 열 개수 찾기
+        # 3. Find the max number of columns across all lines (incl. virtual header)
         max_columns = 0
         for line in content_lines:
             num_cells = len(line.strip().strip('|').split('|'))
@@ -392,7 +396,7 @@ def gen_table_graph(table_data: str, converter_type: str = 'rule_md') -> dict:
         if max_columns == 0:
             return table_str
 
-        # 4. 모든 행을 최대 열 개수에 맞게 확장(padding)
+        # 4. Pad each line to the max number of columns
         corrected_content_lines = []
         for line in content_lines:
             cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
@@ -400,7 +404,7 @@ def gen_table_graph(table_data: str, converter_type: str = 'rule_md') -> dict:
                 cells.extend([''] * (max_columns - len(cells)))
             corrected_content_lines.append('| ' + ' | '.join(cells) + ' |')
 
-        # 5. 구분선과 최종 테이블 재조립
+        # 5. Build the separator and reconstruct the final table
         separator = '|' + '|'.join(['---' for _ in range(max_columns)]) + '|'
         final_table_parts = [corrected_content_lines[0]] + [separator] + corrected_content_lines[1:]
         
@@ -1235,7 +1239,7 @@ def main():
         if not processed_data:
             print("WARNING: Existing output file has no index metadata. Future runs will include '__index' for robust resume.")
     
-    # 2. 처리할 작업 목록 생성 (유효한 결과가 없는 항목만)
+    # 2) Build worklist (only items that still need processing)
     tasks = []
     failed_idx_set = None
     if args.resume_failures != 'off':
@@ -1259,15 +1263,15 @@ def main():
             break
         if failed_idx_set is not None and i not in failed_idx_set:
             continue
-        # 인덱스 'i'가 기존 결과에 있고, 이미 완료된 경우 건너뜀
+        # If index 'i' already has a completed result, skip it
         if i in processed_data:
             if args.max_perturbation is None:
-                # 전체 1..12가 완료되었으면 스킵
+                # If all perturbations 1..12 are complete, skip
                 if _is_item_complete(processed_data[i]):
                     print(f"INFO: Skipping index {i}, already complete.")
                     continue
             else:
-                # 1..max_perturbation까지 완료되었으면 스킵
+                # If 1..max_perturbation are complete, skip
                 if _is_item_complete_for_range(processed_data[i], int(args.max_perturbation)):
                     print(f"INFO: Skipping index {i}, perturbations 1..{int(args.max_perturbation)} already complete.")
                     continue
@@ -1287,7 +1291,7 @@ def main():
                                 item[pk]['perturb_graph'] = pval['perturb_graph']
                     except Exception:
                         pass
-        # 각 데이터 항목에 인덱스 정보를 추가하여 process_entry로 전달
+        # Pass (index, item) triplets to workers
         tasks.append((i, item, args))
 
     if not tasks:

@@ -121,11 +121,11 @@ def run_on_dataset(input_path: str | Path = DEFAULT_INPUT,
                    out_dir: str | Path = './outputs',
                    prefix: str = 'final',
                    batch_size: int = DEFAULT_BATCH) -> Path:
-    """Chunked BLEURT over all pairs (fast.py 스타일에 수동 chunk 추가).
+    """Chunked BLEURT over all pairs (manual chunking).
 
-    - 입력 순서(레코드 → perturbation 1..PERT_COUNT)를 유지합니다.
-    - 모드별 텍스트를 전부 준비한 뒤, BLEURT compute를 batch_size 단위로 쪼개 호출합니다.
-    - 메모리/성능 밸런스를 위해 BLEURT_BATCH 환경변수로 batch_size를 조정할 수 있습니다.
+    - Preserve input order (record → perturbation 1..PERT_COUNT)
+    - Prepare mode-wise texts and call BLEURT in batches of size `batch_size`
+    - Adjust batch size via `BLEURT_BATCH` env for memory/perf tradeoffs
     """
     dataset = load_data(input_path)
     out_dir = Path(out_dir)

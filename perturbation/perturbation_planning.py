@@ -28,7 +28,7 @@ import copy
 from typing import Optional
 
 # --- Configuration ---
-# API 키는 실제 값으로 변경해야 합니다.
+# Replace API keys with real values when enabling providers
 ENABLE_GEMINI = False
 ENABLE_GPT = True
 
@@ -461,20 +461,23 @@ def execute_perturbation_code(python_code: str) -> list:
         return value
 
     try:
-        # ========================= 최종 수정 =========================
-        # 1) LLM이 제공한 helper 재정의를 제거하여 글로벌 안전 헬퍼들을 강제 사용
-        #    중첩(def ...)까지 제거하려다 본문이 잘리는 문제가 있어, 최상위(def가 들여쓰기 없이 시작)만 제거합니다.
-        #    이렇게 하면 LLM이 함수 내부에 중첩 정의한 helper들은 남지만, 실행 샌드박스에서 안전하게 오버라이드합니다.
+        # ========================= Final Adjustments =========================
+        # 1) Remove any helper re-definitions provided by the LLM so the global
+        #    safe helpers are always used. To avoid chopping nested defs, only
+        #    remove top-level definitions (defs that start at column 0). Nested
+        #    helpers inside functions remain but are safely overridden by the
+        #    execution sandbox.
         python_code = python_code.replace('\u00a0', ' ')
         helper_defs_regex = re.compile(
             r'(?ms)^def\s+(create_markdown_table|safe_float|add_noise|safe_round|parse_markdown_table)\s*\([^)]*\):\n(?:^[\t ].*\n)*'
         )
         python_code = helper_defs_regex.sub('', python_code)
 
-        # 2) 텍스트 치환으로 float(...)를 강제로 safe_float(...)로 바꾸면
-        #    LLM이 정의한 safe_float 내부까지 재귀로 바뀌는 문제가 생길 수 있음.
-        #    대신 실행 샌드박스의 내장 float을 안전한 safe_float로 오버라이드합니다.
-        # ==========================================================
+        # 2) Do not blindly replace float(...) with safe_float(...) via text
+        #    replacement, or we risk recursive changes inside LLM-defined
+        #    helpers. Instead, override the built-in float with a safe wrapper
+        #    in the execution sandbox.
+        # ====================================================================
 
         safe_globals = {
             "__builtins__": {
