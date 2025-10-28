@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 
 # Default dataset and perturbation settings
 PERT_COUNT = 12
-DEFAULT_INPUT = 'text2table.json'
+DEFAULT_INPUT = 'data/TabReX_Bench.json'
 
 
 class PScoreResponse(BaseModel):

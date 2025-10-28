@@ -325,7 +325,7 @@ def load_table_difficulty(indices, dataset):
 # Entry
 # --------------------------------------------------------------------
 if __name__ == "__main__":
-    with open("text2table.json", "r", encoding="utf-8") as f:
+    with open("data/TabReX_Bench.json", "r", encoding="utf-8") as f:
         dataset = json.load(f)
     
     # easy_idx = [1,2,7,8]

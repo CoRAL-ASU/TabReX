@@ -18,7 +18,7 @@ from transformers import pipeline
 
 
 PERT_COUNT = 12
-DEFAULT_INPUT = 'text2table.json'
+DEFAULT_INPUT = 'data/TabReX_Bench.json'
 
 
 def load_data(input_path: str | Path = DEFAULT_INPUT) -> List[Dict[str, Any]]:

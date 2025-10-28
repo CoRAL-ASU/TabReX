@@ -22,7 +22,7 @@ except Exception:  # pragma: no cover
         return it
 
 # --- 설정 변수 ---
-INPUT = "text2table.json"
+INPUT = "data/TabReX_Bench.json"
 OUTPUT = "QuestEval_t2t.json"
 DETAILED_OUTPUT = "detailed_QuestEval_t2t.txt"
 MODEL = "gpt-5-nano"
@@ -115,13 +115,16 @@ def _preview(value, limit: int = 80) -> str:
     return (s[:limit] + "...") if len(s) > limit else s
 
 def alert(message):
-    """텔레그램 알림 전송"""
-    token = '8192490350:AAGLg2TqH1frkB9GXOkVggoIoJ2_3UPn7UQ'
-    chat_id = '7817488311'
+    """텔레그램 알림 전송 (환경변수 기반). 토큰/채널이 없으면 무시."""
+    token = os.getenv('TELEGRAM_BOT_TOKEN')
+    chat_id = os.getenv('TELEGRAM_CHAT_ID')
+    if not token or not chat_id:
+        # 안전을 위해 환경변수가 없으면 아무 작업도 하지 않음
+        return
     url = f'https://api.telegram.org/bot{token}/sendMessage'
     payload = {'chat_id': chat_id, 'text': message}
     try:
-        requests.post(url, data=payload)
+        requests.post(url, data=payload, timeout=10)
     except Exception as e:
         logging.error(f"텔레그램 전송 실패: {e}")
 

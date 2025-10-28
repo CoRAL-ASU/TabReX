@@ -17,8 +17,11 @@ import threading
 sys.path.append('.')
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, project_root)
-from table_to_graph_modules.converter_factory import ConverterFactory
-from derived_knowledge import FeedbackController
+# Ensure TabReX package dir is importable when running from repo root
+this_dir = os.path.abspath(os.path.dirname(__file__))
+if this_dir not in sys.path:
+    sys.path.insert(0, this_dir)
+from TabReX.table_to_graph_modules.converter_factory import ConverterFactory
 from dotenv import load_dotenv, find_dotenv
 
 # --- Configuration for Parallel Processing ---
@@ -26,9 +29,9 @@ MAX_WORKERS = 30 # Adjust based on your system and API rate limits
 
 # Global configuration (defaults; can be overridden by CLI flags)
 
-INPUT = 'text2table.json'
-OUTPUT = './t2t.json'
-OUTPUT_PKL = './t2t.pkl'
+INPUT = 'data/TabReX_Bench.json'
+OUTPUT = './TabRex.json'
+OUTPUT_PKL = './TabRex.pkl'
 
 def load_data(file_path: str) -> dict:
     with open(file_path, 'r', encoding='utf-8') as file:
@@ -1086,25 +1089,7 @@ class Tee(object):
             for f in self.files:
                 f.flush()
 
-def run_single_augmented_evaluation(table_str: str, table_graph: dict, summary_graph: dict, alignment_data: dict, feedback_controller: FeedbackController, converter_type: str = 'rule_md') -> dict:
-    """
-    Generic function to perform augmented evaluation on a single table.
-    Takes pre-computed graph and alignment data to avoid redundant API calls.
-    """
-    derivation_plan = feedback_controller.generate_augmentation_from_alignment(
-        table_str, summary_graph, table_graph, alignment_data
-    )
-    augmented_table = feedback_controller.enrich_table(table_str, derivation_plan)
-    augmented_table_graph = gen_table_graph(augmented_table, converter_type=converter_type)
-    unit_hints = _extract_table_unit_hints(augmented_table)
-    augmented_alignment = align_graphs(summary_graph, augmented_table_graph, unit_hints=unit_hints)
-    score = calculate_tabscore(summary_graph, augmented_table_graph, augmented_alignment)
     
-    return {
-        'augmented_table': augmented_table,
-        'score': score,
-        'augmented_alignment': augmented_alignment
-    }
 
 # This new function encapsulates the work for a single data item
 def process_entry(i, data_item, args):
@@ -1194,35 +1179,7 @@ def process_entry(i, data_item, args):
             score_with_gt_table = calculate_tabscore(gt_table_graph, perturb_graph, gt_vs_perturb_alignment)
             perturbation_data['score_with_gt_table'] = score_with_gt_table
             perturbation_data['gt_vs_perturb_alignment'] = gt_vs_perturb_alignment
-        # AUGMENTED EVALUATION: If feedback loop is enabled
-        if args.enable_feedback_loop:
-            feedback_controller = FeedbackController() # Create instance inside the worker
-            gt_unit_hints = _extract_table_unit_hints(gt_table)
-            summary_vs_gt_alignment = align_graphs(summary_graph, gt_table_graph, unit_hints=gt_unit_hints)
-            
-            gt_augmented_result = run_single_augmented_evaluation(
-                gt_table, gt_table_graph, summary_graph, summary_vs_gt_alignment, 
-                feedback_controller, args.table_converter
-            )
-            data_item['augmented_gt_table'] = gt_augmented_result['augmented_table']
-            data_item['augmented_gt_score_with_summary'] = gt_augmented_result['score']
-            data_item['augmented_gt_vs_summary_alignment'] = gt_augmented_result['augmented_alignment']
-            for perturbation_key in perturbation_keys:
-                perturbation_data = data_item[perturbation_key]
-                if isinstance(perturbation_data, str):
-                    perturbation_data = {'table': perturbation_data}
-                    data_item[perturbation_key] = perturbation_data
-                perturb_table = perturbation_data['table']
-                perturb_graph = perturbation_graphs[perturbation_key]
-                summary_vs_perturb_alignment = perturbation_alignments[perturbation_key]
-                
-                perturb_augmented_result = run_single_augmented_evaluation(
-                    perturb_table, perturb_graph, summary_graph, summary_vs_perturb_alignment,
-                    feedback_controller, args.table_converter
-                )
-                perturbation_data['augmented_table'] = perturb_augmented_result['augmented_table']
-                perturbation_data['augmented_score_with_summary'] = perturb_augmented_result['score']
-                perturbation_data['augmented_pt_vs_summmary'] = perturb_augmented_result['augmented_alignment']
+        # (Augmented evaluation via derived_knowledge was removed as not used in the paper)
         return i, data_item
     except Exception as e:
         print(f"‼️ ERROR processing entry #{i}: {e}", file=sys.stderr)
@@ -1241,8 +1198,6 @@ def main():
     parser.add_argument('--table-converter', type=str, default='rule_md', 
                        choices=ConverterFactory.get_available_types(),
                        help='Type of converter to use for table processing')
-    parser.add_argument('--enable-feedback-loop', action='store_true',
-                       help='Enable derived knowledge feedback loop for enhanced evaluation')
     parser.add_argument('--max-perturbation', type=int, default=12,
                         help='Only process perturbation keys up to this numeric suffix (e.g., 12)')
     parser.add_argument('--input', type=str, default=None, help='Path to input JSON (overrides default)')

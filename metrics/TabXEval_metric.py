@@ -8,16 +8,20 @@ from typing import List, Dict, Any, Tuple
 import pandas as pd
 
 # Local score calculator
+import sys
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+# Ensure local metrics directory is importable when running from repo root
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 from tabxeval import score_calc
 
 
 PERT_COUNT = 12
-DEFAULT_INPUT = 'text2table.json'
+DEFAULT_INPUT = 'data/TabReX_Bench.json'
 
 # Setup TabXEval pipeline imports (TabXEval is expected as a sibling folder here)
-BASE_DIR = Path(__file__).resolve().parent
 TABX_ROOT = BASE_DIR / 'TabXEval'
-import sys
 sys.path.append(str(TABX_ROOT / 'evaluation_pipeline'))
 from eval import ask_chatgpt  # type: ignore
 from fuzzy_table_matching import merge_tables_fuzzy  # type: ignore
