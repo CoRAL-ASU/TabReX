@@ -69,7 +69,6 @@ This repository contains the code, data, and analysis pipelines for TabReX, a be
   - `python TabReX/TabRex.py --index 0 --table-converter rule_md --output TabRex_out.json --output-pkl TabRex_out.pkl`
 - Notes:
   - The pipeline uses OpenAI APIs for certain steps; ensure `OPENAI_API_KEY` is set.
-  - Derived-knowledge augmentation is not used in the paper and is not part of this flow.
 
 ### Optional Metrics
 - HScore
