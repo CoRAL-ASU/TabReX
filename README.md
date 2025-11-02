@@ -35,7 +35,6 @@ This repository contains the code, data, and analysis pipelines for TabReX, a be
 ├── data/                      # Datasets
 │   ├── TabReX_Bench.json       # Default dataset (original + 12 perturbations)
 │   └── original_710_tbl.json   # 710 original tables (JSON array)
-├── TabReX.pdf                  # Research paper
 ├── requirements.txt            # Project dependencies
 └── README.md                   # This file
 ```
