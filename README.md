@@ -54,7 +54,6 @@ This repository contains the code, data, and analysis pipelines for TabReX, a be
 - Create a `.env` in the repo root and set:
   - `OPENAI_API_KEY=...` (required for PScore/TabEval and some TabReX steps)
   - `GEMINI_API_KEY=...` (only if you plan to run Gemini-specific tools)
-  - (Optional) `TELEGRAM_BOT_TOKEN=...`, `TELEGRAM_CHAT_ID=...` (only if you want notifications; otherwise ignored)
 
 ## Usage
 
